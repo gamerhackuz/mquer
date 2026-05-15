@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breakpoint Tester</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0b1120;color:white;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.info{text-align:center;margin-bottom:15px}
+.size{font-size:28px;font-weight:bold;color:#3b82f6}
+.bp{margin-top:5px;color:#94a3b8;font-size:14px}
+.preview{width:100%;max-width:400px;background:#1e293b;border-radius:12px;padding:15px;border:2px dashed #334155;transition:0.3s}
+.preview.mobile{background:#ef4444}.preview.tablet{background:#f59e0b}.preview.desktop{background:#10b981}
+.list{margin-top:15px;display:grid;gap:8px;width:100%;max-width:400px}
+.item{background:#1e293b;padding:10px;border-radius:8px;display:flex;justify-content:space-between}
+.item.active{border-left:4px solid #3b82f6;background:#334155}
+</style>
+</head>
+<body>
+<div class="info"><div class="size" id="size">0 × 0</div><div class="bp" id="bp">Breakpoint: ---</div></div>
+<div class="preview" id="prev">Responsive Preview</div>
+<div class="list">
+  <div class="item" data-min="0" data-max="576"><span>📱 Mobile (<576px)</span><span>❌</span></div>
+  <div class="item" data-min="576" data-max="992"><span>📟 Tablet (576-992)</span><span>❌</span></div>
+  <div class="item" data-min="992" data-max="9999"><span>🖥 Desktop (>992px)</span><span>❌</span></div>
+</div>
+<script>
+function update(){
+  const w=window.innerWidth,h=window.innerHeight;
+  document.getElementById('size').textContent=`${w} × ${h}`;
+  const bp=w<576?'mobile':w<992?'tablet':'desktop';
+  document.getElementById('bp').textContent=`Breakpoint: ${bp.toUpperCase()}`;
+  const p=document.getElementById('prev');p.className='preview '+bp;
+  document.querySelectorAll('.item').forEach(el=>{
+    const min=+
